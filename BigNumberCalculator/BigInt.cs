@@ -9,6 +9,14 @@ namespace BigNumberCalculator
 {
     internal class BigInt:BigNumber<BigInt>
     {
+        private void RemoveLeadingZeros()
+        {
+            while (digits.Count > 1 && digits[digits.Count - 1] == 0)
+            {
+                digits.RemoveAt(digits.Count - 1);
+            }
+        }
+
         protected override BigInt Subtract(BigInt b)
         {
             BigInt result = new BigInt();
@@ -59,6 +67,7 @@ namespace BigNumberCalculator
                 }
                 result.digits.Add(partialDiff);
             }
+            result.RemoveLeadingZeros();
             return result;
         }
 
@@ -100,6 +109,7 @@ namespace BigNumberCalculator
             {
                 result.digits.Add(carry);
             }
+            result.RemoveLeadingZeros();
             return result;
         }
 
