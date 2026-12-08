@@ -48,9 +48,9 @@ namespace BigNumberCalculator
 
         public static T operator-(BigNumber<T> a, BigNumber<T> b)
         {
-            return a.Subtract(b);
+            return a.Subtract((T)b);
         }
-        public T Subtract(BigNumber<T> b)
+        public T Subtract(T b)
         {
             if (b.isNegative)
             {
