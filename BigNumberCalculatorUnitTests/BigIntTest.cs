@@ -1,0 +1,32 @@
+﻿using BigNumberCalculator;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BigNumberCalculatorUnitTests
+{
+    [TestClass]
+    internal class BigIntTest : BigInt
+    {
+        public BigIntTest(string number) : base(number){}
+        public BigIntTest() : base() {}
+        public BigIntTest Add(BigIntTest b)
+        {
+            BigInt result = base.Add((BigInt)b);
+            return new BigIntTest(result.ToString());
+        }
+        public BigIntTest Subtract(BigIntTest b)
+        {
+            BigInt result = base.Subtract((BigInt)b);
+            return new BigIntTest(result.ToString());
+        }
+
+        public int CompareTo(BigIntTest b)
+        {
+            return base.CompareTo((BigInt)b);
+        }
+    }
+}

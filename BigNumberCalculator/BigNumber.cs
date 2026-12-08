@@ -17,13 +17,13 @@ namespace BigNumberCalculator
 
         public static bool operator<(BigNumber<T> a, BigNumber<T> b)
         {
-            return a.Compare((T)b) < 0;
+            return a.CompareTo((T)b) < 0;
         }
         public static bool operator >(BigNumber<T> a, BigNumber<T> b)
         {
-            return a.Compare((T)b) >0 ;
+            return a.CompareTo((T)b) >0 ;
         }
-        protected abstract int Compare(T b);
+        protected abstract int CompareTo(T b);
 
         public static T operator+(BigNumber<T> a, BigNumber<T> b)
         {

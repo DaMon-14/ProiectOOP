@@ -91,5 +91,82 @@ namespace BigNumberCalculatorUnitTests
             BigInt result = num1 + num2;
             Assert.AreEqual(expected.ToString(), result.ToString());
         }
+
+        [TestMethod]
+        public void TestAddOperation()
+        {
+            BigIntTest num1 = new BigIntTest("123");
+            BigIntTest num2 = new BigIntTest("1934");
+            BigIntTest expected = new BigIntTest("2057");
+            BigIntTest result = new BigIntTest();
+            result = num1.Add(num2);
+            Assert.AreEqual(expected.ToString(), result.ToString());
+        }
+
+        [TestMethod]
+        public void TestSubtractOperation()
+        {
+            BigIntTest num1 = new BigIntTest("235");
+            BigIntTest num2 = new BigIntTest("1234");
+            BigIntTest expected = new BigIntTest("-999");
+            BigIntTest result = new BigIntTest();
+            result = num1.Subtract(num2);
+            Assert.AreEqual(expected.ToString(), result.ToString());
+        }
+
+        [TestMethod]
+        public void TestCompareOperation()
+        {
+            //pozitive comparations
+            BigIntTest num1 = new BigIntTest("1235");
+            BigIntTest num2 = new BigIntTest("1235");
+            int expected = 0;
+            int result = num1.CompareTo(num2);
+            Assert.AreEqual(expected, result);
+
+            num1 = new BigIntTest("1235");
+            num2 = new BigIntTest("1234");
+            expected = 1;
+            result = num1.CompareTo(num2);
+            Assert.AreEqual(expected, result);
+
+            num1 = new BigIntTest("1235");
+            num2 = new BigIntTest("1236");
+            expected = -1;
+            result = num1.CompareTo(num2);
+            Assert.AreEqual(expected, result);
+
+            //negative comparations
+            num1 = new BigIntTest("-1235");
+            num2 = new BigIntTest("-1235");
+            expected = 0;
+            result = num1.CompareTo(num2);
+            Assert.AreEqual(expected, result);
+
+            num1 = new BigIntTest("-1235");
+            num2 = new BigIntTest("-1236");
+            expected = 1;
+            result = num1.CompareTo(num2);
+            Assert.AreEqual(expected, result);
+
+            num1 = new BigIntTest("-1235");
+            num2 = new BigIntTest("-1234");
+            expected = -1;
+            result = num1.CompareTo(num2);
+            Assert.AreEqual(expected, result);
+
+            //poz + neg comparations
+            num1 = new BigIntTest("1235");
+            num2 = new BigIntTest("-1234");
+            expected = 1;
+            result = num1.CompareTo(num2);
+            Assert.AreEqual(expected, result);
+
+            num1 = new BigIntTest("-1235");
+            num2 = new BigIntTest("1234");
+            expected = -1;
+            result = num1.CompareTo(num2);
+            Assert.AreEqual(expected, result);
+        }
     }
 }
