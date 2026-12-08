@@ -7,6 +7,106 @@ namespace BigNumberCalculatorUnitTests
     [TestClass]
     public class BigIntOperationsTests
     {
+        [TestMethod] 
+        void SubtractPozPoz()
+        {
+            //small - big
+            BigInt num1 = new BigInt("12345678901234567890");
+            BigInt num2 = new BigInt("98765432109876543210");
+            BigInt expected = new BigInt("-86419753208641975320");
+            BigInt result = num1 - num2;
+            Assert.AreEqual(expected.ToString(), result.ToString());
+
+            //big - small
+            num1 = new BigInt("98765432109876543210");
+            num2 = new BigInt("12345678901234567890");
+            expected = new BigInt("86419753208641975320");
+            result = num1 - num2;
+            Assert.AreEqual(expected.ToString(), result.ToString());
+
+            //equal numbers
+            num1 = new BigInt("12");
+            num2 = new BigInt("12");
+            expected = new BigInt("0");
+            result = num1 - num2;
+            Assert.AreEqual(expected.ToString(), result.ToString());
+        }
+
+        [TestMethod]
+        public void SubtractPozNeg()
+        {
+            //small - -big
+            BigInt num1 = new BigInt("12345678901234567890");
+            BigInt num2 = new BigInt("-98765432109876543210");
+            BigInt expected = new BigInt("111111111011111111100");
+            BigInt result = num1 - num2;
+            Assert.AreEqual(expected.ToString(), result.ToString());
+
+            //big - -small
+            num1 = new BigInt("98765432109876543210");
+            num2 = new BigInt("-12345678901234567890");
+            expected = new BigInt("111111111011111111100");
+            result = num1 - num2;
+            Assert.AreEqual(expected.ToString(), result.ToString());
+
+            //equal numbers
+            num1 = new BigInt("12");
+            num2 = new BigInt("-12");
+            expected = new BigInt("24");
+            result = num1 - num2;
+            Assert.AreEqual(expected.ToString(), result.ToString());
+        }
+
+        [TestMethod]
+        public void SubtractNegPoz()
+        {
+            //-small - big
+            BigInt num1 = new BigInt("-12345678901234567890");
+            BigInt num2 = new BigInt("98765432109876543210");
+            BigInt expected = new BigInt("-111111111011111111100");
+            BigInt result = num1 - num2;
+            Assert.AreEqual(expected.ToString(), result.ToString());
+
+            //-big - small
+            num1 = new BigInt("-98765432109876543210");
+            num2 = new BigInt("12345678901234567890");
+            expected = new BigInt("-111111111011111111100");
+            result = num1 - num2;
+            Assert.AreEqual(expected.ToString(), result.ToString());
+
+            //equal numbers
+            num1 = new BigInt("-12");
+            num2 = new BigInt("12");
+            expected = new BigInt("-24");
+            result = num1 - num2;
+            Assert.AreEqual(expected.ToString(), result.ToString());
+        }
+
+        [TestMethod]
+        public void SubtractNegNeg()
+        {
+            //-small - -big
+            BigInt num1 = new BigInt("-12345678901234567890");
+            BigInt num2 = new BigInt("-98765432109876543210");
+            BigInt expected = new BigInt("86419753208641975320");
+            BigInt result = num1 - num2;
+            Assert.AreEqual(expected.ToString(), result.ToString());
+
+            //-big - -small
+            num1 = new BigInt("-98765432109876543210");
+            num2 = new BigInt("-12345678901234567890");
+            expected = new BigInt("-86419753208641975320");
+            result = num1 - num2;
+            Assert.AreEqual(expected.ToString(), result.ToString());
+
+            //equal numbers
+            num1 = new BigInt("-12");
+            num2 = new BigInt("-12");
+            expected = new BigInt("0");
+            result = num1 - num2;
+            Assert.AreEqual(expected.ToString(), result.ToString());
+        }
+
         [TestMethod]
         public void AddPozPoz()
         {

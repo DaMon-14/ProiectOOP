@@ -52,9 +52,15 @@ namespace BigNumberCalculator
         }
         public T Subtract(BigNumber<T> b)
         {
-            if (this.isNegative != b.isNegative)
+            if (b.isNegative)
             {
-                return this.AddOperation((T)b);
+                return this.Add(b.abs());
+            }
+            else if (this.isNegative && !b.isNegative)
+            {
+                T res = this.AddOperation((T)b);
+                res.isNegative = true;
+                return res;
             }
             return this.SubtractOperation((T)b);
         }
