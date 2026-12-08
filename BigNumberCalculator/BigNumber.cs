@@ -11,7 +11,6 @@ namespace BigNumberCalculator
     {
         protected List<int> digits;
         protected bool isNegative;
-
         public abstract bool parse(string number);
         public abstract string ToString();
 
@@ -27,23 +26,46 @@ namespace BigNumberCalculator
 
         public static T operator+(BigNumber<T> a, BigNumber<T> b)
         {
-            if(a.isNegative != b.isNegative)
-            {
-                return a.Subtract((T)b);
-            }
-            return a.Add((T)b);
+            return a.Add(b);
         }
-        protected abstract T Add(T b);
+        public T Add(BigNumber<T> b)
+        {
+            if(this.isNegative && b.isNegative)
+            {
+                T res = this.AddOperation((T)b);
+                res.isNegative = true;
+                return res;
+            }else if(!this.isNegative && b.isNegative)
+            {
+                return this.SubtractOperation((T)b);
+            }else if(this.isNegative && !b.isNegative)
+            {
+                return b.SubtractOperation((T)this);
+            }
+            return this.AddOperation((T)b);
+        }
+        protected abstract T AddOperation(T b);
 
         public static T operator-(BigNumber<T> a, BigNumber<T> b)
         {
-            if (a.isNegative != b.isNegative)
-            {
-                return a.Add((T)b);
-            }
-            return a.Subtract((T)b);
+            return a.Subtract(b);
         }
-        protected abstract T Subtract(T b);
+        public T Subtract(BigNumber<T> b)
+        {
+            if (this.isNegative != b.isNegative)
+            {
+                return this.AddOperation((T)b);
+            }
+            return this.SubtractOperation((T)b);
+        }
+        protected abstract T SubtractOperation(T b);
 
+        protected T abs()
+        {
+            T res = new T();
+            res.digits = new List<int>(this.digits);
+            res.isNegative = false;
+            return res;
+        }
     }
 }

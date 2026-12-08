@@ -23,14 +23,15 @@ namespace BigNumberCalculator
             }
         }
 
-        protected override BigInt Subtract(BigInt b)
+        protected override BigInt SubtractOperation(BigInt b)
         {
             BigInt result = new BigInt();
             BigInt a = this;
-            if (a.CompareTo(b) < 0)
+            if (a.abs().CompareTo(b.abs()) < 0)
             {
-                result = b.Subtract(a);
+                result = b.SubtractOperation(a);
                 result.isNegative = !result.isNegative;
+                result.FixFormat();
                 return result;
             }
             int carry = 0;
@@ -61,65 +62,9 @@ namespace BigNumberCalculator
             }
             result.FixFormat();
             return result;
-            /*
-            BigInt result = new BigInt();
-            BigInt a = this;
-            byte carry = 0;
-
-            if (a < b)
-            {
-                result.isNegative = b.isNegative;
-            }
-            else if (a > b)
-            {
-                result.isNegative = a.isNegative;
-            }
-            else
-            {
-                result.isNegative = false;
-            }
-
-            if (a.digits.Count < b.digits.Count)
-            {
-                BigInt aux = a;
-                a = b;
-                b = aux;
-            }
-
-            for (int i = 0; i < b.digits.Count; i++)
-            {
-                int partialDiff = a.digits[i] - b.digits[i] - carry;
-                if (partialDiff < 0)
-                {
-                    partialDiff += 10;
-                    carry = 1;
-                }
-                else
-                {
-                    carry = 0;
-                }
-                result.digits.Add(partialDiff);
-            }
-            for (int i = b.digits.Count; i < a.digits.Count; i++)
-            {
-                int partialDiff = a.digits[i] - carry;
-                if (partialDiff < 0)
-                {
-                    partialDiff += 10;
-                    carry = 1;
-                }
-                else
-                {
-                    carry = 0;
-                }
-                result.digits.Add(partialDiff);
-            }
-            result.RemoveLeadingZeros();
-            return result;
-            */
         }
 
-        protected override BigInt Add(BigInt b)
+        protected override BigInt AddOperation(BigInt b)
         {
             BigInt result = new BigInt();
             BigInt a = this;
@@ -156,13 +101,8 @@ namespace BigNumberCalculator
             if(this.isNegative && !b.isNegative)return -1;
             if (!this.isNegative && b.isNegative) return 1;
             int ret = 0;
-            if (this.digits.Count != b.digits.Count)
-            {
-                return this.digits.Count - b.digits.Count<0?-1:1;
-            }
-
             int mostDigits = Math.Max(this.digits.Count, b.digits.Count);
-            for (int i = 0; i < mostDigits; i++)
+            for (int i = mostDigits-1; i >=0; i--)
             {
                 int digitA = i < this.digits.Count ? (byte)this.digits[i] : (byte)0;
                 int digitB = i < b.digits.Count ? (byte)b.digits[i] : (byte)0;
@@ -189,6 +129,7 @@ namespace BigNumberCalculator
         public BigInt(string s) : this()
         {
             parse(s);
+            FixFormat();
         }
 
         public override bool parse(string s)
