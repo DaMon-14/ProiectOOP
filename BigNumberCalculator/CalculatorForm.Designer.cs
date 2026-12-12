@@ -1,6 +1,6 @@
 ﻿namespace BigNumberCalculator
 {
-    partial class Form1
+    partial class CalculatorForm
     {
         /// <summary>
         /// Required designer variable.
@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.No1TextBox = new System.Windows.Forms.TextBox();
-            this.No2TextBox = new System.Windows.Forms.TextBox();
+            this.no1TextBox = new System.Windows.Forms.TextBox();
+            this.no2TextBox = new System.Windows.Forms.TextBox();
             this.resultTextBox = new System.Windows.Forms.TextBox();
             this.number1Label = new System.Windows.Forms.Label();
             this.number2Label = new System.Windows.Forms.Label();
@@ -52,24 +52,27 @@
             this.sqrt_btn = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
-            // No1TextBox
+            // no1TextBox
             // 
-            this.No1TextBox.Location = new System.Drawing.Point(12, 25);
-            this.No1TextBox.Name = "No1TextBox";
-            this.No1TextBox.Size = new System.Drawing.Size(481, 20);
-            this.No1TextBox.TabIndex = 0;
+            this.no1TextBox.Location = new System.Drawing.Point(12, 25);
+            this.no1TextBox.Name = "no1TextBox";
+            this.no1TextBox.ReadOnly = true;
+            this.no1TextBox.Size = new System.Drawing.Size(481, 20);
+            this.no1TextBox.TabIndex = 0;
             // 
-            // No2TextBox
+            // no2TextBox
             // 
-            this.No2TextBox.Location = new System.Drawing.Point(12, 64);
-            this.No2TextBox.Name = "No2TextBox";
-            this.No2TextBox.Size = new System.Drawing.Size(481, 20);
-            this.No2TextBox.TabIndex = 1;
+            this.no2TextBox.Location = new System.Drawing.Point(12, 64);
+            this.no2TextBox.Name = "no2TextBox";
+            this.no2TextBox.ReadOnly = true;
+            this.no2TextBox.Size = new System.Drawing.Size(481, 20);
+            this.no2TextBox.TabIndex = 1;
             // 
             // resultTextBox
             // 
             this.resultTextBox.Location = new System.Drawing.Point(12, 104);
             this.resultTextBox.Name = "resultTextBox";
+            this.resultTextBox.ReadOnly = true;
             this.resultTextBox.Size = new System.Drawing.Size(481, 20);
             this.resultTextBox.TabIndex = 2;
             // 
@@ -109,7 +112,7 @@
             this.digit1_btn.TabIndex = 9;
             this.digit1_btn.Text = "1";
             this.digit1_btn.UseVisualStyleBackColor = true;
-            this.digit1_btn.Click += new System.EventHandler(this.DigitButton_Click);
+            this.digit1_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // digit2_btn
             // 
@@ -120,7 +123,7 @@
             this.digit2_btn.TabIndex = 10;
             this.digit2_btn.Text = "2";
             this.digit2_btn.UseVisualStyleBackColor = true;
-            this.digit2_btn.Click += new System.EventHandler(this.DigitButton_Click);
+            this.digit2_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // digit3_btn
             // 
@@ -131,7 +134,7 @@
             this.digit3_btn.TabIndex = 11;
             this.digit3_btn.Text = "3";
             this.digit3_btn.UseVisualStyleBackColor = true;
-            this.digit3_btn.Click += new System.EventHandler(this.DigitButton_Click);
+            this.digit3_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // digit6_btn
             // 
@@ -142,7 +145,7 @@
             this.digit6_btn.TabIndex = 14;
             this.digit6_btn.Text = "6";
             this.digit6_btn.UseVisualStyleBackColor = true;
-            this.digit6_btn.Click += new System.EventHandler(this.DigitButton_Click);
+            this.digit6_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // digit5_btn
             // 
@@ -153,7 +156,7 @@
             this.digit5_btn.TabIndex = 13;
             this.digit5_btn.Text = "5";
             this.digit5_btn.UseVisualStyleBackColor = true;
-            this.digit5_btn.Click += new System.EventHandler(this.DigitButton_Click);
+            this.digit5_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // digit4_btn
             // 
@@ -164,7 +167,7 @@
             this.digit4_btn.TabIndex = 12;
             this.digit4_btn.Text = "4";
             this.digit4_btn.UseVisualStyleBackColor = true;
-            this.digit4_btn.Click += new System.EventHandler(this.DigitButton_Click);
+            this.digit4_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // digit9_btn
             // 
@@ -175,7 +178,7 @@
             this.digit9_btn.TabIndex = 17;
             this.digit9_btn.Text = "9";
             this.digit9_btn.UseVisualStyleBackColor = true;
-            this.digit9_btn.Click += new System.EventHandler(this.DigitButton_Click);
+            this.digit9_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // digit8_btn
             // 
@@ -186,7 +189,7 @@
             this.digit8_btn.TabIndex = 16;
             this.digit8_btn.Text = "8";
             this.digit8_btn.UseVisualStyleBackColor = true;
-            this.digit8_btn.Click += new System.EventHandler(this.DigitButton_Click);
+            this.digit8_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // digit7_btn
             // 
@@ -197,7 +200,7 @@
             this.digit7_btn.TabIndex = 15;
             this.digit7_btn.Text = "7";
             this.digit7_btn.UseVisualStyleBackColor = true;
-            this.digit7_btn.Click += new System.EventHandler(this.DigitButton_Click);
+            this.digit7_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // digit0_btn
             // 
@@ -208,7 +211,7 @@
             this.digit0_btn.TabIndex = 18;
             this.digit0_btn.Text = "0";
             this.digit0_btn.UseVisualStyleBackColor = true;
-            this.digit0_btn.Click += new System.EventHandler(this.DigitButton_Click);
+            this.digit0_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // plus_btn
             // 
@@ -219,6 +222,7 @@
             this.plus_btn.TabIndex = 19;
             this.plus_btn.Text = "+";
             this.plus_btn.UseVisualStyleBackColor = true;
+            this.plus_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // minus_btn
             // 
@@ -229,6 +233,7 @@
             this.minus_btn.TabIndex = 20;
             this.minus_btn.Text = "-";
             this.minus_btn.UseVisualStyleBackColor = true;
+            this.minus_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // multiply_btn
             // 
@@ -239,6 +244,7 @@
             this.multiply_btn.TabIndex = 21;
             this.multiply_btn.Text = "*";
             this.multiply_btn.UseVisualStyleBackColor = true;
+            this.multiply_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // divide_btn
             // 
@@ -249,6 +255,7 @@
             this.divide_btn.TabIndex = 22;
             this.divide_btn.Text = "/";
             this.divide_btn.UseVisualStyleBackColor = true;
+            this.divide_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // equal_btn
             // 
@@ -259,6 +266,7 @@
             this.equal_btn.TabIndex = 23;
             this.equal_btn.Text = "=";
             this.equal_btn.UseVisualStyleBackColor = true;
+            this.equal_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
             // sqrt_btn
             // 
@@ -269,8 +277,9 @@
             this.sqrt_btn.TabIndex = 24;
             this.sqrt_btn.Text = "√";
             this.sqrt_btn.UseVisualStyleBackColor = true;
+            this.sqrt_btn.Click += new System.EventHandler(this.CalculatorButton_Click);
             // 
-            // Form1
+            // CalculatorForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -295,12 +304,11 @@
             this.Controls.Add(this.number2Label);
             this.Controls.Add(this.number1Label);
             this.Controls.Add(this.resultTextBox);
-            this.Controls.Add(this.No2TextBox);
-            this.Controls.Add(this.No1TextBox);
-            this.Name = "Form1";
-            this.Text = "Form1";
+            this.Controls.Add(this.no2TextBox);
+            this.Controls.Add(this.no1TextBox);
+            this.Name = "CalculatorForm";
+            this.Text = "Calculator";
             this.Load += new System.EventHandler(this.Form1_Load);
-            this.Click += new System.EventHandler(this.DigitButton_Click);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -308,8 +316,8 @@
 
         #endregion
 
-        private System.Windows.Forms.TextBox No1TextBox;
-        private System.Windows.Forms.TextBox No2TextBox;
+        private System.Windows.Forms.TextBox no1TextBox;
+        private System.Windows.Forms.TextBox no2TextBox;
         private System.Windows.Forms.TextBox resultTextBox;
         private System.Windows.Forms.Label number1Label;
         private System.Windows.Forms.Label number2Label;
