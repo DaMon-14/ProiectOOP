@@ -13,14 +13,14 @@ namespace BigNumberCalculatorUnitTests
     {
         public BigIntTest(string number) : base(number){}
         public BigIntTest() : base() {}
-        public BigIntTest Add(BigIntTest b)
+        public BigIntTest AddOperation(BigIntTest b)
         {
-            BigInt result = base.Add((BigInt)b);
+            BigInt result = base.AddOperation((BigInt)b);
             return new BigIntTest(result.ToString());
         }
-        public BigIntTest Subtract(BigIntTest b)
+        public BigIntTest SubtractOperation(BigIntTest b)
         {
-            BigInt result = base.Subtract((BigInt)b);
+            BigInt result = base.SubtractOperation((BigInt)b);
             return new BigIntTest(result.ToString());
         }
 
