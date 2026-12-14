@@ -9,6 +9,35 @@ namespace BigNumberCalculator
 {
     internal class BigInt:BigNumber<BigInt>
     {
+        protected override BigInt MultiplyOperation(BigInt b)
+        {
+            int numberBase = 10;
+            BigInt result = new BigInt();
+            for (int i = 0; i < this.digits.Count; i++)
+            {
+                int carry = 0;
+                for (int j = 0; j < b.digits.Count || carry > 0; j++)
+                {
+                    int digitA = this.digits[i];
+                    int digitB = j < b.digits.Count ? b.digits[j] : 0;
+                    int existingValue = (i + j) < result.digits.Count ? result.digits[i + j] : 0;
+
+                    int product = digitA * digitB + existingValue + carry;
+                    if ((i + j) < result.digits.Count)
+                    {
+                        result.digits[i + j] = product % numberBase;
+                    }
+                    else
+                    {
+                        result.digits.Add(product % numberBase);
+                    }
+                    carry = product / numberBase;
+                }
+            }
+            result.FixFormat();
+            return result;
+        }
+
         private void FixFormat()
         {
             //Remove leading zeros

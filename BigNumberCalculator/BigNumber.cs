@@ -14,6 +14,18 @@ namespace BigNumberCalculator
         public abstract bool parse(string number);
         public abstract string ToString();
 
+        public static T operator*(BigNumber<T> a, BigNumber<T> b)
+        {
+            return a.Multiply((T)b);
+        }
+        public T Multiply(BigNumber<T> b)
+        {
+            T result = this.MultiplyOperation((T)b);
+            result.isNegative = this.isNegative ^ b.isNegative;
+            return result;
+        }
+        protected abstract T MultiplyOperation(T b);
+
         public static bool operator<(BigNumber<T> a, BigNumber<T> b)
         {
             return a.CompareTo((T)b) < 0;
